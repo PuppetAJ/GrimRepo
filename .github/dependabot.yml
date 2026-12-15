@@ -5,8 +5,38 @@ updates:
     schedule:
       interval: weekly
     groups:
-      minor-and-patch:
+      build-tooling:
+        patterns:
+          - vite
+          - rolldown
+          - '@vitejs/*'
+          - '@tailwindcss/*'
+          - tailwindcss
+          - typescript
+          - oxlint
+          - 'prettier*'
+          - '@playwright/test'
+          - playwright
+          - '@axe-core/*'
+          - shadcn
         update-types: [minor, patch]
+      three-d:
+        patterns: [three, '@react-three/*', '@types/three', postprocessing, maath]
+        update-types: [minor, patch]
+      server-core:
+        patterns:
+          - better-auth
+          - pg
+          - node-pg-migrate
+          - express
+          - express-rate-limit
+          - helmet
+          - '@tanstack/*'
+        update-types: [minor, patch]
+      patch:
+        update-types: [patch]
+      minor:
+        update-types: [minor]
     ignore:
       # 9.8.1 leaves a held card's magnifier open on the 3D table; later releases are still offered.
       - dependency-name: '@react-three/fiber'
