@@ -33,7 +33,7 @@
   "devDependencies": {
     "@types/compression": "^1.8.1",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "node-pg-migrate": "^9.0.0",
     "typescript": "^7.0.2"
