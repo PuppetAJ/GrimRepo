@@ -58,9 +58,9 @@
     "oxlint": "^1.90.0",
     "pg": "^8.23.1",
     "playwright": "^1.64.1",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "railway": "^3.16.0"
+    "railway": "^3.22.0"
   }
 }
