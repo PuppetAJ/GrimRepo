@@ -31,7 +31,7 @@
     "radix-ui": "^1.8.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "recharts": "^3.11.3",
+    "recharts": "3.10.1",
     "shared": "workspace:*",
     "sonner": "^2.0.8",
     "three": "^0.187.0",

@@ -41,6 +41,9 @@ updates:
       # 9.8.1 leaves a held card's magnifier open on the 3D table; later releases are still offered.
       - dependency-name: '@react-three/fiber'
         versions: ['9.8.1']
+      # 3.11 adds zoom and theme state to every chart, which takes the Charts chunk past its 120 KB budget.
+      - dependency-name: 'recharts'
+        versions: ['3.11.x']
 
   - package-ecosystem: github-actions
     directory: /
