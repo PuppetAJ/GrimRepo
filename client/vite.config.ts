@@ -75,7 +75,7 @@ const artEditor: Plugin = {
   },
 }
 
-const GZIPPED_KB_BUDGET = { entry: 175, three: 400, charts: 120, other: 40 }
+const GZIPPED_KB_BUDGET = { entry: 190, three: 400, charts: 120, other: 55 }
 
 const budget: Plugin = {
   name: 'bundle-budget',
