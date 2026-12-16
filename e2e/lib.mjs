@@ -82,16 +82,13 @@ export async function freshPage(browser, { width = 1280, height = 900, table } =
   return { context, page }
 }
 
-const FILTER_SAFE_CONSONANTS = 'bcdfghjkmnpqrtvwz'
+const STAMP_LETTERS = 'bcdfghjkmnpqrtvwz'
 
-export function stamp() {
-  let left = Date.now() * 1000 + Math.floor(Math.random() * 1000)
-  let text = ''
-  while (left > 0) {
-    text = FILTER_SAFE_CONSONANTS[left % FILTER_SAFE_CONSONANTS.length] + text
-    left = Math.floor(left / FILTER_SAFE_CONSONANTS.length)
-  }
-  return text
+export function stamp(length = 16) {
+  return Array.from(
+    crypto.getRandomValues(new Uint8Array(length)),
+    (byte) => STAMP_LETTERS[byte % STAMP_LETTERS.length],
+  ).join('')
 }
 
 export function newPlayer(prefix = 'e2e') {
