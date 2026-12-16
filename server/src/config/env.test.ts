@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { parseEnv } from './env.ts'
+import { listenHost, parseEnv } from './env.ts'
 
 const base = {
   DATABASE_URL: 'postgresql://grimrepo:grimrepo@127.0.0.1:5433/grimrepo',
@@ -53,5 +53,16 @@ describe('parseEnv', () => {
   it('accepts a Railway deploy in production mode', () => {
     const parsed = parseEnv({ ...base, RAILWAY_ENVIRONMENT: 'production', NODE_ENV: 'production' })
     assert.ok('env' in parsed)
+  })
+})
+
+describe('listenHost', () => {
+  it('keeps the dev and test servers on localhost', () => {
+    assert.equal(listenHost({ NODE_ENV: 'development' }), 'localhost')
+    assert.equal(listenHost({ NODE_ENV: 'test' }), 'localhost')
+  })
+
+  it('leaves production to listen on every interface, as Railway and CI need', () => {
+    assert.equal(listenHost({ NODE_ENV: 'production' }), undefined)
   })
 })

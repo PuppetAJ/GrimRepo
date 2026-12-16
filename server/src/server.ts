@@ -1,7 +1,7 @@
 import { createApp } from './app.ts'
 import { checkDatabase } from './config/db.ts'
 import { backfillRunCardCounts } from './db/players.ts'
-import { env, isProduction } from './config/env.ts'
+import { env, isProduction, listenHost } from './config/env.ts'
 
 async function start(): Promise<void> {
   await checkDatabase()
@@ -10,7 +10,7 @@ async function start(): Promise<void> {
 
   // Railway's edge sets X-Forwarded-For, so its first entry is the real client there.
   createApp({ production: isProduction, firstForwarded: Boolean(process.env['RAILWAY_ENVIRONMENT']) }).listen(
-    env.PORT,
+    { port: env.PORT, host: listenHost(env) },
     () => {
       console.log(`API ready at http://localhost:${env.PORT}`)
     },
