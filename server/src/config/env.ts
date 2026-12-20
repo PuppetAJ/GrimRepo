@@ -38,3 +38,7 @@ function loadEnv(): Env {
 export const env = loadEnv()
 
 export const isProduction = env.NODE_ENV === 'production'
+
+export function listenHost({ NODE_ENV }: Pick<Env, 'NODE_ENV'>): string | undefined {
+  return NODE_ENV === 'production' ? undefined : 'localhost'
+}
